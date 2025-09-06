@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SRM Souss-Massa | Services Modernes d'Utilité Publique</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* --- STYLES CSS SÉPARÉS --- */
+    :root {
+      --primary: #0066a6;
+      --secondary: #00a651;
+      --accent: #ff7a00;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+    
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    
+    /* Header & Navigation */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+    
+    header.header-scrolled {
+      background-color: rgba(255, 255, 255, 0.98);
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0;
+    }
+    
+    .logo-container {
+      flex: 0 0 200px;
+    }
+    
+    .logo {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .nav-links {
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin: 0 0.5rem;
+    }
+    
+    .nav-links a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .dropdown {
+      position: relative;
+    }
+    
+    .dropdown-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      color: var(--dark);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+    }
+    
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: white;
+      min-width: 200px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 4px;
+      padding: 0.5rem 0;
+      display: none;
+      z-index: 100;
+    }
+    
+    .dropdown:hover .dropdown-menu {
+      display: block;
+    }
+    
+    .dropdown-menu a {
+      display: block;
+      padding: 0.75rem 1.5rem;
+      color: var(--dark);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .dropdown-menu a:hover {
+      background-color: var(--light);
+      color: var(--primary);
+    }
+    
+    .social-icons {
+      display: flex;
+      margin: 0 1rem;
+    }
+    
+    .social-icon a {
+      padding: 0.5rem;
+      color: var(--gray);
+    }
+    
+    .social-icon a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-btn {
+      background-color: var(--primary);
+      color: white !important;
+      padding: 0.75rem 1.5rem;
+      border-radius: 4px;
+      margin-left: 1rem;
+      transition: var(--transition);
+    }
+    
+    .nav-btn:hover {
+      background-color: #005490;
+      transform: translateY(-2px);
+    }
+    
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      padding: 10rem 0 5rem;
+      background: linear-gradient(135deg, var(--primary) 0%, #003b63 100%);
+      color: white;
+      overflow: hidden;
+    }
+    
+    .hero-content {
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 2;
+    }
+    
+    .hero-text {
+      flex: 1;
+      padding-right: 2rem;
+    }
+    
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+    
+    .subtitle {
+      font-size: 1.25rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .primary-btn {
+      background-color: var(--accent);
+      color: white;
+    }
+    
+    .primary-btn:hover {
+      background-color: #e06a00;
+      transform: translateY(-3px);
+    }
+    
+    .secondary-btn {
+      background-color: transparent;
+      color: white;
+      border: 2px solid white;
+    }
+    
+    .secondary-btn:hover {
+      background-color: white;
+      color: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .hero-image {
+      flex: 1;
+      position: relative;
+    }
+    
+    .hero-img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      transition: var(--transition);
+    }
+    
+    .gradient-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(45deg, var(--primary) 0%, transparent 100%);
+      opacity: 0.3;
+      border-radius: 8px;
+    }
+    
+    .wave-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+    
+    .wave-divider svg {
+      position: relative;
+      display: block;
+      width: calc(100% + 1.3px);
+      height: 100px;
+    }
+    
+    .wave-divider .shape-fill {
+      fill: #FFFFFF;
+    }
+    
+    /* Services Section */
+    .services-section {
+      padding: 6rem 0;
+      background-color: var(--light);
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    
+    .section-subtitle {
+      text-align: center;
+      font-size: 1.125rem;
+      color: var(--gray);
+      margin-bottom: 3rem;
+    }
+    
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    
+    .service-card {
+      background: white;
+      border-radius: 8px;
+      padding: 2rem;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: var(--transition);
+      text-align: center;
+    }
+    
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-icon {
+      margin-bottom: 1.5rem;
+    }
+    
+    .card-icon img {
+      height: 80px;
+      width: auto;
+    }
+    
+    .service-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: var(--primary);
+    }
+    
+    .service-card p {
+      margin-bottom: 1.5rem;
+      color: var(--gray);
+    }
+    
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .card-link:hover {
+      color: #e06a00;
+      transform: translateX(5px);
+    }
+    
+    /* About Section */
+    .about-section {
+      padding: 6rem 0;
+    }
+    
+    .about-container {
+      display: flex;
+      align-items: center;
+      gap: 4rem;
+    }
+    
+    .about-image {
+      flex: 1;
+    }
+    
+    .about-image img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .about-content {
+      flex: 1;
+    }
+    
+    .about-content p {
+      margin-bottom: 1.5rem;
+      font-size: 1.125rem;
+    }
+    
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .stat-item {
+      text-align: center;
+      padding: 1.5rem;
+      background: var(--light);
+      border-radius: 8px;
+    }
+    
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      font-size: 0.875rem;
+      color: var(--gray);
+    }
+    
+    /* Localisation Section */
+    .localisation-section {
+      padding: 4rem 0;
+      background-color: var(--light);
+    }
+    
+    .map-container {
+      margin-top: 2rem;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .map-container iframe {
+      width: 100%;
+      display: block;
+    }
+    
+    /* Contact Section */
+    .modern-contact-section {
+      padding: 6rem 0;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+    
+    .modern-contact-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    
+    .modern-contact-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    
+    .modern-section-title {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    
+    .modern-section-subtitle {
+      font-size: 1.125rem;
+      color: var(--gray);
+    }
+    
+    .modern-contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 3rem;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+    }
+    
+    .modern-contact-card {
+      padding: 3rem;
+      background: linear-gradient(135deg, var(--primary) 0%, #003b63 100%);
+      color: white;
+    }
+    
+    .modern-contact-info-group {
+      display: flex;
+      margin-bottom: 2rem;
+    }
+    
+    .modern-contact-icon {
+      flex: 0 0 50px;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+    
+    .modern-contact-details h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .modern-contact-details p, 
+    .modern-contact-details a {
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .modern-contact-details a:hover {
+      color: white;
+    }
+    
+    .modern-contact-form {
+      padding: 3rem;
+    }
+    
+    .modern-form-title {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      color: var(--primary);
+    }
+    
+    .modern-form-group {
+      margin-bottom: 1.5rem;
+    }
+    
+    .modern-form-group label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+    
+    .modern-form-group input,
+    .modern-form-group textarea,
+    .modern-select {
+      width: 100%;
+      padding: 1rem;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-family: 'Inter', sans-serif;
+      transition: var(--transition);
+    }
+    
+    .modern-form-group input:focus,
+    .modern-form-group textarea:focus,
+    .modern-select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 102, 166, 0.1);
+    }
+    
+    .modern-select-wrapper {
+      position: relative;
+    }
+    
+    .modern-select {
+      appearance: none;
+    }
+    
+    .select-arrow {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--gray);
+    }
+    
+    .modern-submit-btn {
+      background: var(--accent);
+      color: white;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 4px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    .modern-submit-btn:hover {
+      background: #e06a00;
+      transform: translateY(-2px);
+    }
+    
+    /* Back to Top Button */
+    .back-to-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      transition: var(--transition);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 999;
+    }
+    
+    .back-to-top.show {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .back-to-top:hover {
+      background: #005490;
+      transform: translateY(-3px);
+    }
+    
+    /* Footer */
+    .footer {
+      background: var(--dark);
+      color: white;
+      padding: 4rem 0 2rem;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    
+    .footer-logo img {
+      max-width: 180px;
+    }
+    
+    .footer-links ul {
+      display: flex;
+      list-style: none;
+      gap: 1.5rem;
+    }
+    
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .footer-socials {
+      display: flex;
+      gap: 1rem;
+    }
+    
+    .footer-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      transition: var(--transition);
+    }
+    
+    .footer-socials a:hover {
+      background: var(--primary);
+      transform: translateY(-3px);
+    }
+    
+    .footer-bottom, .footer-credits {
+      text-align: center;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.875rem;
+    }
+    
+    .footer-credits a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+    }
+    
+    .footer-credits a:hover {
+      color: white;
+    }
+    
+    /* Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .reveal-rotate {
+      opacity: 0;
+      transform: rotate(5deg);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .reveal-rotate.active {
+      opacity: 1;
+      transform: rotate(0);
+    }
+    
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .hero-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .hero-text {
+        padding-right: 0;
+        margin-bottom: 3rem;
+      }
+      
+      .hero-cta {
+        justify-content: center;
+      }
+      
+      .about-container {
+        flex-direction: column;
+        gap: 2rem;
+      }
+      
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 80%;
+        max-width: 300px;
+        background: white;
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 2rem;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+        transition: right 0.3s ease;
+        overflow-y: auto;
+      }
+      
+      .nav-links.active {
+        right: 0;
+      }
+      
+      .nav-links li {
+        margin: 0.5rem 0;
+        width: 100%;
+      }
+      
+      .dropdown {
+        width: 100%;
+      }
+      
+      .dropdown-toggle {
+        width: 100%;
+        justify-content: space-between;
+      }
+      
+      .dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        display: none;
+        margin: 0.5rem 0;
+      }
+      
+      .dropdown.active .dropdown-menu {
+        display: block;
+      }
+      
+      .social-icons {
+        margin: 1rem 0;
+        justify-content: center;
+        width: 100%;
+      }
+      
+      .nav-btn {
+        margin: 1rem 0 0;
+        text-align: center;
+        width: 100%;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .hero-text h1 {
+        font-size: 2.5rem;
+      }
+      
+      .modern-contact-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .footer-links ul {
+        flex-direction: column;
+        gap: 1rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      .hero-section {
+        padding: 8rem 0 4rem;
+      }
+      
+      .hero-text h1 {
+        font-size: 2rem;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .hero-cta {
+        flex-direction: column;
+      }
+      
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* --- FIN DES STYLES CSS --- */
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <div class="logo-container">
+          <img src="images/LOGO-SOUSS-MASSA-1033x308px.png" alt="SRM Souss-Massa" class="logo">
+        </div>
+        <ul class="nav-links">
+          <li><a href="index.html"><i class="fas fa-home mr-2"></i>Accueil</a></li>
+          <li><a href="#services"><i class="fas fa-concierge-bell mr-2"></i>Services</a></li>
+          <li><a href="#about"><i class="fas fa-info-circle mr-2"></i>À propos</a></li>
+          <li><a href="#Contact"><i class="fas fa-envelope mr-2"></i>Contact</a></li>
+          
+          <div class="dropdown">
+            <button class="dropdown-toggle">
+              <i class="fas fa-money-bill-wave mr-2"></i>Paiement <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-menu">
+              <a href="https://www.fatourati.ma/FatLite/ma/Ramsa/formulaire?cid=01&fid=1015"><i class="fas fa-tint mr-2"></i>Eau</a>
+              <a href="https://www.fatourati.ma/FatLite/ma/MTC/formulaire?fid=1156"><i class="fas fa-bolt mr-2"></i>Electricité</a>
+              <a href="https://www.fatourati.ma/FatLite/ma/MTC/formulaire?fid=1156"><i class="fas fa-recycle mr-2"></i>Assainissement</a>
+            </div>
+          </div>
+
+          <div class="dropdown">
+            <button class="dropdown-toggle">
+              <i class="fas fa-briefcase mr-2"></i>Carrière <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="dropdown-menu">
+              <a href="agences.html" class="active"><i class="fas fa-map-marker-alt mr-2"></i>Nos Agences</a>
+              <a href="stage.html"><i class="fas fa-graduation-cap mr-2"></i>Demandes de stage</a>
+            </div>
+          </div>
+          
+          <div class="social-icons">
+            <li class="social-icon"><a href="https://www.instagram.com/srm_souss_massa/" aria-label="Instagram"><i class="fab fa-instagram"></i></a></li>
+            <li class="social-icon"><a href="https://x.com/SRM_SOUSS_MASSA" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>
+            <li class="social-icon"><a href="https://www.linkedin.com/company/srmsoussmassa/posts/?feedView=all" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
+          </div>
+        <div class="mobile-menu-btn">
+          <i class="fas fa-bars"></i>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero-section">
+      <div class="container hero-content">
+        <div class="hero-text reveal">
+          <h1>Société Régionale Multiservices Souss-Massa</h1>
+          <p class="subtitle">Des solutions fiables en matière d'eau, d'électricité et d'assainissement pour la région</p>
+          <div class="hero-cta">
+            <a href="#services" class="btn secondary-btn">Nos Services</a>
+            <a href="#Contact" class="btn primary-btn">Contactez-nous</a>
+          </div>
+        </div>
+        <div class="hero-image reveal-rotate">
+          <img src="images/SRM-Souss-Massa (1).jpg" alt="Infrastructure moderne" class="hero-img pulse">
+          <div class="gradient-overlay"></div>
+        </div>
+      </div>
+      <div class="wave-divider">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+          <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" class="shape-fill"></path>
+        </svg>
+      </div>
+    </section>
+
+    <section id="services" class="services-section">
+      <div class="container">
+        <h2 class="section-title reveal">Nos Services</h2>
+        <p class="section-subtitle reveal">Solutions complètes de services publics pour la région</p>
+
+        <div class="services-grid">
+          <div class="service-card reveal">
+            <div class="card-icon">
+              <img src="images/logo_ramsa.png" alt="Service d'eau">
+            </div>
+            <h3>Espace de paiement EX- RAMSA</h3>
+            <p>Bienvenue dans votre agence en ligne.</p>
+            <a href="https://www.fatourati.ma/FatLite/ma/Ramsa/formulaire?cid=01&fid=1015" class="card-link">Cliquez ici <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="card-icon">
+              <img src="images/logoelec.png" alt="Service d'électricité">
+            </div>
+            <h3>Espace de paiement EX-ONEE branche électricité</h3>
+            <p>Bienvenue dans votre espace de paiement.</p>
+            <a href="https://www.fatourati.ma/FatLite/ma/MTC/formulaire?fid=1156" class="card-link">Cliquez ici <i class="fas fa-arrow-right"></i></a>
+          </div>
+
+          <div class="service-card reveal">
+            <div class="card-icon">
+              <img src="images/logo onee.png" alt="Service d'assainissement">
+            </div>
+            <h3>Espace de paiement EX-ONEE branche eau</h3>
+            <p>Bienvenue dans votre espace de paiement.</p>
+            <a href="https://www.fatourati.ma/FatLite/ma/MTC/formulaire?fid=1156" class="card-link">Cliquez ici <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="about-section" id="about">
+      <div class="container about-container">
+        <div class="about-image reveal">
+          <img src="images/Test2.png" alt="Opérations de SRM Souss-Massa">
+        </div>
+        <div class="about-content">
+          <h2 class="section-title reveal">À propos de SRM Souss-Massa</h2>
+          <p class="reveal">Créée le 15 octobre 2024, SRM Souss-Massa SA est un acteur incontournable du développement durable et de la modernisation des services publics dans la région Souss-Massa.</p>
+          <p class="reveal">En tant qu'opérateur unique, nous assurons la distribution d'eau potable, d'électricité et d'assainissement liquide, contribuant ainsi à l'efficacité et à la cohérence de ces services essentiels.</p>
+          <div class="stats-grid">
+            <div class="stat-item reveal">
+              <div class="stat-number">90+</div>
+              <div class="stat-label">Stations de pompage & surpresseurs Eau potable</div>
+            </div>
+            <div class="stat-item reveal">
+              <div class="stat-number">200+</div>
+              <div class="stat-label">Réservoirs Eau potable</div>
+            </div>
+            <div class="stat-item reveal">
+              <div class="stat-number">7500+</div>
+              <div class="stat-label">Conduites feeders & distribution en km Eau potable</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="localisation-section">
+      <h2 class="section-title reveal">Localisation</h2>
+      <div class="map-container reveal">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d74622.90033877084!2d-9.632412048426017!3d30.447672269683782!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xdb3b65b86993ce1%3A0xda97a696f130f915!2sRAMSA%20REGIE%20AUTONOME%20MULTI-SERVICES%20D&#39;AGADIR!5e1!3m2!1sfr!2sma!4v1751288650545!5m2!1sfr!2sma" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </section>
+    
+    <section class="modern-contact-section" id="Contact">
+      <div class="modern-contact-container">
+        <div class="modern-contact-header">
+          <h2 class="modern-section-title">Contactez SRM Souss-Massa</h2>
+          <p class="modern-section-subtitle">Contactez notre équipe pour obtenir de l'aide</p>
+        </div>
+
+        <div class="modern-contact-grid">
+          <div class="modern-contact-card">
+            <div class="modern-contact-info-group">
+              <div class="modern-contact-icon">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+              <div class="modern-contact-details">
+                <h3>Siège</h3>
+                <p>Rue 18 Novembre Quartier Industriel AGADIR</p>
+              </div>
+            </div>
+
+            <div class="modern-contact-info-group">
+              <div class="modern-contact-icon">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+              <div class="modern-contact-details">
+                <h3>Téléphone</h3>
+                <p>Centre d'appels: <a href="tel:+212802031212">08 02 03 12 12</a></p>
+                <p>Siège: <a href="tel:+212528829600">05 28 82 96 00</a> (8h-16h30)</p>
+              </div>
+            </div>
+
+            <div class="modern-contact-info-group">
+              <div class="modern-contact-icon">
+                <i class="fas fa-envelope"></i>
+              </div>
+              <div class="modern-contact-details">
+                <h3>Email</h3>
+                <p><a href="mailto:Contact@srm-sm.ma">Contact@srm-sm.ma</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="modern-contact-form">
+            <h3 class="modern-form-title">Contactez-nous</h3>
+            <form class="modern-form" action="#" method="post">
+              <div class="modern-form-group">
+                <label for="name">Nom *</label>
+                <input type="text" id="name" name="name" required>
+              </div>
+              
+              <div class="modern-form-group">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" required>
+              </div>
+              
+              <div class="modern-form-group">
+                <label for="subject">Sujet *</label>
+                <div class="modern-select-wrapper">
+                  <select id="subject" name="subject" required class="modern-select">
+                    <option value="" disabled selected>Choisissez un sujet</option>
+                    <option value="Facturation">Facturation</option>
+                    <option value="Eau">Eau</option>
+                    <option value="électricité">électricité</option>
+                  </select>
+                  <i class="fas fa-chevron-down select-arrow"></i>
+                </div>
+              </div>
+              
+              <div class="modern-form-group">
+                <label for="message">Message *</label>
+                <textarea id="message" name="message" required></textarea>
+              </div>
+              
+              <button type="submit" class="modern-submit-btn">
+                Envoyer
+                <i class="fas fa-paper-plane"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <button class="back-to-top" title="Retour en haut">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-logo">
+        <img src="images/LOGO-SOUSS-MASSA-1033x308px.png" alt="SRM Souss-Massa Logo" class="logo">
+      </div>
+      <div class="footer-links">
+        <ul>
+          <li><a href="#hero">Accueil</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#about">À propos</a></li>
+          <li><a href="#Contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-socials">
+        <a href="https://www.instagram.com/srm_souss_massa/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://x.com/SRM_SOUSS_MASSA" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.linkedin.com/company/srmsoussmassa/posts/?feedView=all" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 SRM Souss-Massa. Tous droits réservés.</p>
+    </div>
+    <div class="footer-credits">
+      <p>Conçu par <a href="#">Rayane Ahmane</a></p>
+    </div>
+  </footer>
+
+  <script>
+    // Script pour le menu déroulant en version mobile
+    document.querySelectorAll('.dropdown-toggle').forEach(button => {
+      button.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          const dropdown = button.parentElement;
+          dropdown.classList.toggle('active');
+        }
+      });
+    });
+
+    // Script pour le menu mobile
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      const navLinks = document.querySelector('.nav-links');  
+      
+      menuBtn.addEventListener('click', function() {
+        navLinks.classList.toggle('active');
+        const icon = menuBtn.querySelector('i');
+        if (navLinks.classList.contains('active')) {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-times');
+        } else {
+          icon.classList.remove('fa-times');
+          icon.classList.add('fa-bars');
+        }
+      });
+
+      // Bouton retour en haut
+      const backToTopBtn = document.querySelector('.back-to-top');
+      
+      window.addEventListener('scroll', function() {
+        if (window.pageYOffset > 300) {
+          backToTopBtn.classList.add('show');
+        } else {
+          backToTopBtn.classList.remove('show');
+        }
+      });
+      
+      backToTopBtn.addEventListener('click', function() {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+
+      // Effet de défilement de l'en-tête
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          document.querySelector('header').classList.add('header-scrolled');
+        } else {
+          document.querySelector('header').classList.remove('header-scrolled');
+        }
+      });
+
+      // Animation de révélation au défilement
+      function checkVisibility() {
+        const reveals = document.querySelectorAll('.reveal');
+        
+        reveals.forEach(reveal => {
+          const windowHeight = window.innerHeight;
+          const revealTop = reveal.getBoundingClientRect().top;
+          const revealPoint = 150;
+          
+          if (revealTop < windowHeight - revealPoint) {
+            reveal.classList.add('active');
+          }
+        });
+      }
+      
+      window.addEventListener('scroll', checkVisibility);
+      checkVisibility(); // Vérification initiale
+    });
+  </script>
+</body>
+</html>
